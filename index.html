@@ -1456,27 +1456,57 @@
     document.getElementById('chatTabSupport').addEventListener('click', () => setChatMode('support'));
     document.getElementById('chatTabAi').addEventListener('click', () => setChatMode('ai'));
 
-    document.getElementById('supportForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const inp = document.getElementById('supportInput');
-      const text = inp.value.trim();
-      if (!text) return;
+const SUPPORT_API_URL = 'https://marcus-hub-api.ibazuk24.workers.dev/api/support';
 
-      state.supportMsgs.push({ from: 'user', text, time: nowStr() });
-      inp.value = '';
-      saveData();
-      renderChat('supportMessagesList', state.supportMsgs);
+document.getElementById('supportForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const inp = document.getElementById('supportInput');
+  const text = (inp?.value || '').trim();
+  if (!text) return;
 
-      setTimeout(() => {
-        state.supportMsgs.push({
-          from: 'bot',
-          text: 'Сообщение принято. В боевом боте оно сразу пересылается администратору.',
-          time: nowStr()
-        });
-        saveData();
-        renderChat('supportMessagesList', state.supportMsgs);
-      }, 450);
+  const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user || null;
+
+  state.supportMsgs.push({
+    from: 'user',
+    text: text,
+    time: nowStr()
+  });
+  inp.value = '';
+  saveData();
+  renderChat('supportMessagesList', state.supportMsgs);
+
+  try {
+    const res = await fetch(SUPPORT_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: text,
+        user: tgUser,
+        app: 'Marcus Hub'
+      })
     });
+
+    const data = await res.json().catch(() => ({}));
+
+    state.supportMsgs.push({
+      from: 'bot',
+      text: res.ok && data.ok !== false
+        ? 'Сообщение отправлено. Ответ придёт в ближайшее время.'
+        : 'Не удалось отправить сообщение. Попробуйте ещё раз.',
+      time: nowStr()
+    });
+  } catch (err) {
+    state.supportMsgs.push({
+      from: 'bot',
+      text: 'Ошибка сети при отправке. Проверьте соединение и попробуйте снова.',
+      time: nowStr()
+    });
+  }
+
+  saveData();
+  renderChat('supportMessagesList', state.supportMsgs);
+});
+      
 
     function buildAiAnswer(text) {
       const q = text.toLowerCase();
