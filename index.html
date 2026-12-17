@@ -10,7 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    /* Строгие тёмно-графитовые дизайн-токены без розового/фиолетового/сиреневого */
     :root {
       --bg-base: #111315;
       --bg-deep: #15171a;
@@ -52,7 +51,6 @@
       padding-bottom: 92px;
     }
 
-    /* Полноэкранный графитовый фон с плавной органической дымчато-серой волной */
     .graphite-bg {
       position: fixed;
       inset: 0;
@@ -68,7 +66,6 @@
       display: block;
     }
 
-    /* Слой новогоднего снега (по умолчанию выключен) */
     #snowCanvas {
       position: fixed;
       inset: 0;
@@ -83,7 +80,6 @@
       display: block;
     }
 
-    /* ==================== SPLASH SCREEN ==================== */
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -116,7 +112,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* ==================== БЕГУЩАЯ СТРОКА ==================== */
     .ticker-bar {
       position: sticky;
       top: 0;
@@ -144,7 +139,6 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* ==================== ШАПКА ==================== */
     .app-header {
       position: sticky;
       top: 28px;
@@ -154,7 +148,6 @@
       border-bottom: 1px solid var(--border-soft);
     }
 
-    /* ==================== МАТОВЫЕ СТЕКЛЯННЫЕ КАРТОЧКИ ==================== */
     .glass-card {
       background: var(--glass);
       backdrop-filter: blur(22px);
@@ -229,7 +222,6 @@
       background: rgba(255, 255, 255, 0.16);
     }
 
-    /* ==================== ПОЛЯ ВВОДА ==================== */
     .hub-input {
       width: 100%;
       background: rgba(15, 17, 20, 0.72);
@@ -250,7 +242,6 @@
       color: var(--text-muted);
     }
 
-    /* ==================== ВКЛАДКИ ==================== */
     .tab-pane {
       display: none;
       animation: paneIn 0.2s ease;
@@ -265,7 +256,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==================== НИЖНЯЯ СТЕКЛЯННАЯ ПАНЕЛЬ ==================== */
     .bottom-dock {
       position: fixed;
       left: 0;
@@ -308,7 +298,6 @@
       background: rgba(255, 255, 255, 0.09);
     }
 
-    /* ==================== МОДАЛЬНЫЕ ОКНА ==================== */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -354,15 +343,13 @@
       to { transform: translateY(0); opacity: 1; }
     }
 
-    /* Чат */
     .chat-box {
       height: 360px;
       overflow-y: auto;
       scrollbar-width: thin;
       scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
-    }
+        }
 
-    /* Уведомление */
     .toast {
       position: fixed;
       left: 50%;
@@ -391,7 +378,6 @@
   </style>
 </head>
 <body>
-  <!-- Общий органический тёмно-графитовый фон с дымчато-серой волной -->
   <div class="graphite-bg" aria-hidden="true">
     <svg viewBox="0 0 430 932" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -404,19 +390,14 @@
           <stop offset="100%" stop-color="#181a1d" stop-opacity="0.4" />
         </linearGradient>
       </defs>
-      <!-- Базовая глубокая форма -->
       <rect width="430" height="932" fill="#111315" />
-      <!-- Плавная большая вертикально-диагональная волна как в референсе -->
       <path d="M 270,-40 C 170,120 345,250 250,430 C 165,595 360,720 265,980 L 480,980 L 480,-40 Z" fill="url(#waveGrad1)" />
-      <!-- Вторая мягкая теневая волна -->
       <path d="M -40,180 C 80,260 20,440 135,560 C 230,660 120,820 40,980 L -40,980 Z" fill="url(#waveGrad2)" />
     </svg>
   </div>
 
-  <!-- Новогодний снег (по умолчанию выключен) -->
   <canvas id="snowCanvas"></canvas>
 
-  <!-- ==================== 1. ЭКРАН ЗАГРУЗКИ (SPLASH SCREEN) ==================== -->
   <div id="splashScreen" role="status" aria-label="Загрузка Marcus Hub">
     <div class="graphite-bg" aria-hidden="true">
       <svg viewBox="0 0 430 932" preserveAspectRatio="xMidYMid slice">
@@ -435,7 +416,6 @@
     </div>
   </div>
 
-  <!-- ==================== 2. БЕГУЩАЯ СТРОКА ==================== -->
   <div class="ticker-bar" aria-label="Курсы обмена">
     <div class="ticker-track">
       <span>Marcus Hub • Обмен • Курс: 1–10$ по 77 ₽ | от 10$ по 81 ₽</span>
@@ -444,7 +424,6 @@
     </div>
   </div>
 
-  <!-- ==================== ШАПКА ==================== -->
   <header class="app-header">
     <div class="max-w-lg mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
       <button type="button" id="openProfileBtn" class="flex items-center gap-2.5 min-w-0 text-left group">
@@ -476,11 +455,8 @@
     </div>
   </header>
 
-  <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
   <main class="relative z-10 max-w-lg mx-auto px-4 pt-3.5">
-    <!-- ==================== ВКЛАДКА 1: ГЛАВНАЯ ==================== -->
     <section id="pane-home" class="tab-pane active space-y-4">
-      <!-- Рекламный баннер в строгом тёмно-сером стиле (как freehub на референсе) -->
       <div class="banner-glass p-4 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="flex items-center gap-2 mb-1">
@@ -496,7 +472,6 @@
         </button>
       </div>
 
-      <!-- Карточка баланса -->
       <div class="balance-glass p-5">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-medium text-[#9da3ae]">Доступно, USDT</span>
@@ -510,7 +485,6 @@
           <span class="text-2xl font-medium text-[#9da3ae]">$</span>
         </div>
 
-        <!-- 3 мини-показателя: CryptoBot, В сделках, Депозит -->
         <div class="grid grid-cols-3 gap-2">
           <div class="glass-sub px-2.5 py-2">
             <div class="text-[10.5px] text-[#9da3ae] truncate">CryptoBot</div>
@@ -527,7 +501,6 @@
         </div>
       </div>
 
-      <!-- 4 круглые кнопки-иконки в ряд -->
       <div class="grid grid-cols-4 gap-2 py-1">
         <button type="button" id="actDepositBtn" class="flex flex-col items-center gap-1.5">
           <span class="circle-action-icon">
@@ -573,7 +546,6 @@
         </button>
       </div>
 
-      <!-- Блок «История» -->
       <div class="pt-1">
         <div class="flex items-center justify-between mb-3 px-1">
           <h2 class="text-lg font-bold text-white">История</h2>
@@ -583,7 +555,6 @@
       </div>
     </section>
 
-    <!-- ==================== ВКЛАДКА 2: ОБМЕН ==================== -->
     <section id="pane-exchange" class="tab-pane space-y-4">
       <div class="glass-card p-5 space-y-4">
         <div class="flex items-center justify-between">
@@ -648,7 +619,6 @@
       </div>
     </section>
 
-    <!-- ==================== ВКЛАДКА 3: СДЕЛКИ (ГАРАНТ) ==================== -->
     <section id="pane-deals" class="tab-pane space-y-4">
       <div class="glass-card p-5">
         <h2 class="text-lg font-bold text-white mb-1">Гарант-сделки</h2>
@@ -686,7 +656,6 @@
       </div>
     </section>
 
-    <!-- ==================== ВКЛАДКА 4: МАРКЕТ ==================== -->
     <section id="pane-market" class="tab-pane">
       <div class="glass-card p-8 text-center space-y-4 mt-4">
         <div class="w-16 h-16 mx-auto rounded-2xl bg-white text-[#111315] flex items-center justify-center shadow-lg">
@@ -711,7 +680,6 @@
       </div>
     </section>
 
-    <!-- ==================== ВКЛАДКА 5: ЧАТ (ПОДДЕРЖКА / PRIME AI) ==================== -->
     <section id="pane-chat" class="tab-pane space-y-3">
       <div class="glass-card p-1.5 grid grid-cols-2 gap-1.5">
         <button type="button" id="chatTabSupport" class="py-2.5 rounded-2xl text-xs font-bold btn-white">
@@ -722,7 +690,6 @@
         </button>
       </div>
 
-      <!-- Поддержка -->
       <div id="supportBoxPane" class="glass-card p-4">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -731,7 +698,7 @@
           </div>
           <span class="flex items-center gap-1.5 text-[11px] font-medium text-[#34c759]">
             <span class="w-1.5 h-1.5 rounded-full bg-[#34c759]"></span>
-            Онлайн
+                        Онлайн
           </span>
         </div>
 
@@ -743,7 +710,6 @@
         </form>
       </div>
 
-      <!-- Prime AI -->
       <div id="aiBoxPane" class="glass-card p-4 hidden">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -772,7 +738,6 @@
     </section>
   </main>
 
-  <!-- ==================== НИЖНЯЯ СТЕКЛЯННАЯ ПАНЕЛЬ ==================== -->
   <nav class="bottom-dock" aria-label="Нижняя навигация">
     <div class="bottom-dock-inner">
       <button type="button" class="dock-btn active" data-tab="home">
@@ -817,8 +782,6 @@
       </button>
     </div>
   </nav>
-
-  <!-- ==================== МОДАЛКА: ПОПОЛНЕНИЕ CRYPTOBOT (ДЕМО) ==================== -->
   <div id="depositModal" class="modal-overlay">
     <div class="modal-sheet p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -829,10 +792,18 @@
       <div id="depStep1" class="space-y-3">
         <div class="glass-sub p-3 flex items-center justify-between">
           <div>
-            <div class="text-sm font-bold text-white">CryptoBot</div>
+            <div class="text-sm font-bold text-white">CryptoBot / xRocket</div>
             <div class="text-[11px] text-[#9da3ae]">USDT · Минимум 0.50$</div>
           </div>
-          <span class="text-xs font-semibold text-white">Выбран</span>
+          <span class="text-xs font-semibold text-white">Онлайн</span>
+        </div>
+
+        <div>
+          <label for="depProviderSelect" class="block text-xs font-medium text-[#9da3ae] mb-1.5">Способ оплаты</label>
+          <select id="depProviderSelect" class="hub-input text-sm font-semibold">
+            <option value="cryptobot">CryptoBot (USDT)</option>
+            <option value="xrocket">xRocket (USDT)</option>
+          </select>
         </div>
 
         <div>
@@ -851,17 +822,19 @@
             <span id="invoiceCodeLabel" class="text-xs font-semibold text-[#9da3ae]">Счёт #13830</span>
             <span id="invoiceSumLabel" class="text-base font-bold text-white">10.00$</span>
           </div>
-          <div class="text-[11px] text-[#9da3ae]">Ожидает оплаты · CryptoBot · USDT</div>
+          <div id="invoiceMetaLabel" class="text-[11px] text-[#9da3ae]">Ожидает оплаты · CryptoBot · USDT</div>
+          <a id="invoicePayLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden block w-full text-center btn-ghost py-2.5 rounded-xl text-xs mt-2">
+            Открыть ссылку на оплату
+          </a>
         </div>
 
         <button type="button" id="payInvoiceDemoBtn" class="w-full btn-white py-3.5 rounded-2xl text-sm">
-          Я оплатил (демо-зачисление)
+          Я оплатил (подтвердить зачисление)
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== МОДАЛКА: ВЫВОД (ДЕМО) ==================== -->
   <div id="withdrawModal" class="modal-overlay">
     <div class="modal-sheet p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -892,7 +865,6 @@
     </div>
   </div>
 
-  <!-- ==================== МОДАЛКА: ПРОФИЛЬ И НАСТРОЙКИ ==================== -->
   <div id="profileModal" class="modal-overlay">
     <div class="modal-sheet p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -910,7 +882,6 @@
         </div>
       </div>
 
-      <!-- Смена аватарки -->
       <div class="space-y-2">
         <div class="text-xs font-medium text-[#9da3ae]">Аватарка профиля</div>
         <div class="flex gap-2">
@@ -923,7 +894,6 @@
         <input id="avatarUrlInput" type="url" class="hub-input text-xs" placeholder="Или ссылка на картинку https://..." />
       </div>
 
-      <!-- Имя и username -->
       <div class="grid grid-cols-2 gap-2.5">
         <div>
           <label for="profNameInput" class="block text-xs font-medium text-[#9da3ae] mb-1">Имя</label>
@@ -939,7 +909,6 @@
         Сохранить профиль
       </button>
 
-      <!-- Переключатель новогоднего снега (выключен по умолчанию) -->
       <label class="glass-sub p-3.5 flex items-center justify-between cursor-pointer">
         <div>
           <div class="text-sm font-semibold text-white">Новогодний снег</div>
@@ -948,7 +917,6 @@
         <input id="snowToggle" type="checkbox" class="w-5 h-5 accent-white" />
       </label>
 
-      <!-- Сброс демо-данных -->
       <button type="button" id="resetDemoBtn" class="w-full py-3 rounded-xl text-xs font-semibold text-[#ff453a] bg-[#ff453a]/10 border border-[#ff453a]/25 hover:bg-[#ff453a]/15 transition">
         Сбросить демо-данные
       </button>
@@ -958,6 +926,7 @@
   <div id="toastEl" class="toast"></div>
 
   <script>
+    const API_BASE = 'https://marcus-hub-api.ibazuk24.workers.dev';
     const STORAGE_KEY = 'marcus_hub_graphite_v1';
 
     function getDefaultData() {
@@ -1010,7 +979,7 @@
         aiMsgs: [
           {
             from: 'bot',
-            text: 'Привет! Я Prime AI. Могу подсказать по курсу обмена (77 ₽ / 81 ₽), пополнению через CryptoBot, гарант-сделкам или просто поболтать.',
+            text: 'Привет! Я Prime AI. Могу подсказать по курсу обмена (77 ₽ / 81 ₽), пополнению через CryptoBot или xRocket, гарант-сделкам или просто поболтать.',
             time: '14:01'
           }
         ]
@@ -1029,6 +998,7 @@
 
     let state = loadData();
     let activeInvoiceAmount = 0;
+    let activeInvoiceProvider = 'cryptobot';
 
     function saveData() {
       try {
@@ -1057,19 +1027,30 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove('show'), 2100);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2300);
     }
 
-    /* ==================== SPLASH SCREEN ==================== */
+    async function apiPost(path, payload) {
+      const res = await fetch(`${API_BASE}${path}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload || {})
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || `Ошибка сервера (${res.status})`);
+      }
+      return data;
+    }
+
     window.addEventListener('load', () => {
       renderAll();
       setTimeout(() => {
         const splash = document.getElementById('splashScreen');
         if (splash) splash.classList.add('fade-out');
-      }, 1800);
+        }, 1500);
     });
 
-    /* ==================== НАВИГАЦИЯ ==================== */
     function openTab(tabName) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       const pane = document.getElementById(`pane-${tabName}`);
@@ -1092,7 +1073,6 @@
       setChatMode('support');
     });
 
-    /* ==================== РЕНДЕР ДАННЫХ ==================== */
     function getInDealsTotal() {
       return state.deals
         .filter(d => d.status !== 'completed')
@@ -1255,7 +1235,6 @@
       applySnow();
     }
 
-    /* ==================== МОДАЛКИ ==================== */
     function openModal(id) {
       document.getElementById(id).classList.add('open');
     }
@@ -1274,34 +1253,76 @@
       });
     });
 
-    // Пополнение
     document.getElementById('actDepositBtn').addEventListener('click', () => {
       document.getElementById('depStep1').classList.remove('hidden');
       document.getElementById('depStep2').classList.add('hidden');
+      const linkEl = document.getElementById('invoicePayLink');
+      linkEl.classList.add('hidden');
+      linkEl.href = '#';
       openModal('depositModal');
     });
 
-    document.getElementById('createInvoiceBtn').addEventListener('click', () => {
+    document.getElementById('createInvoiceBtn').addEventListener('click', async () => {
       const amt = Number(document.getElementById('depAmountInput').value);
+      const provider = document.getElementById('depProviderSelect').value || 'cryptobot';
       if (!amt || amt < 0.5) {
         toast('Минимальная сумма 0.50$');
         return;
       }
+
+      const btn = document.getElementById('createInvoiceBtn');
+      btn.disabled = true;
+      btn.textContent = 'Создание счёта...';
+
       activeInvoiceAmount = amt;
-      document.getElementById('invoiceCodeLabel').textContent = `Счёт #${String(Date.now()).slice(-5)}`;
-      document.getElementById('invoiceSumLabel').textContent = `${fmtUsd(amt)}$`;
-      document.getElementById('depStep1').classList.add('hidden');
-      document.getElementById('depStep2').classList.remove('hidden');
+      activeInvoiceProvider = provider;
+
+      const providerLabel = provider === 'xrocket' ? 'xRocket' : 'CryptoBot';
+      const endpoint = provider === 'xrocket' ? '/api/pay/xrocket' : '/api/pay/cryptobot';
+
+      try {
+        const data = await apiPost(endpoint, {
+          amount: amt,
+          asset: 'USDT',
+          currency: 'USDT',
+          description: `Пополнение баланса Marcus Hub (${providerLabel})`
+        });
+
+        const invId = data.invoice_id || String(Date.now()).slice(-5);
+        document.getElementById('invoiceCodeLabel').textContent = `Счёт #${invId}`;
+        document.getElementById('invoiceSumLabel').textContent = `${fmtUsd(amt)}$`;
+        document.getElementById('invoiceMetaLabel').textContent = `Счёт создан · ${providerLabel} · USDT`;
+
+        const linkEl = document.getElementById('invoicePayLink');
+        if (data.pay_url) {
+          linkEl.href = data.pay_url;
+          linkEl.classList.remove('hidden');
+        } else {
+          linkEl.classList.add('hidden');
+        }
+      } catch (err) {
+        document.getElementById('invoiceCodeLabel').textContent = `Счёт #${String(Date.now()).slice(-5)}`;
+        document.getElementById('invoiceSumLabel').textContent = `${fmtUsd(amt)}$`;
+        document.getElementById('invoiceMetaLabel').textContent = `Локальный счёт · ${providerLabel} · USDT`;
+        document.getElementById('invoicePayLink').classList.add('hidden');
+        toast(`API: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Создать счёт';
+        document.getElementById('depStep1').classList.add('hidden');
+        document.getElementById('depStep2').classList.remove('hidden');
+      }
     });
 
     document.getElementById('payInvoiceDemoBtn').addEventListener('click', () => {
+      const providerLabel = activeInvoiceProvider === 'xrocket' ? 'xRocket' : 'CryptoBot';
       state.balance = Number((state.balance + activeInvoiceAmount).toFixed(2));
       state.depositTotal = Number((state.depositTotal + activeInvoiceAmount).toFixed(2));
       state.history.unshift({
         id: 'h-' + Date.now(),
         type: 'deposit',
         title: 'Пополнение',
-        subtitle: 'Зачислено · CryptoBot',
+        subtitle: `Зачислено · ${providerLabel}`,
         amount: activeInvoiceAmount,
         time: nowStr()
       });
@@ -1311,7 +1332,6 @@
       toast(`Зачислено +${fmtUsd(activeInvoiceAmount)}$`);
     });
 
-    // Вывод
     document.getElementById('actWithdrawBtn').addEventListener('click', () => {
       renderHomeUI();
       openModal('withdrawModal');
@@ -1342,10 +1362,9 @@
       renderAll();
       document.getElementById('withdrawForm').reset();
       closeModal('withdrawModal');
-      toast(`Вывод −${fmtUsd(amt)}$ выполнен (демо)`);
+      toast(`Вывод −${fmtUsd(amt)}$ выполнен`);
     });
 
-    /* ==================== ОБМЕН USD <-> RUB ==================== */
     const exUsdInput = document.getElementById('exUsdInput');
     const exRubInput = document.getElementById('exRubInput');
 
@@ -1379,7 +1398,7 @@
         exUsdInput.value = btn.dataset.usdPreset;
         calcFromUsd();
       });
-    });
+        });
 
     document.getElementById('submitExchangeBtn').addEventListener('click', () => {
       const usd = Math.max(0, Number(exUsdInput.value) || 0);
@@ -1399,166 +1418,155 @@
       });
       saveData();
       renderHomeUI();
-      toast('Заявка на обмен добавлена в историю');
+      toast(`Заявка на обмен ${fmtUsd(usd)}$ добавлена`);
     });
 
-    /* ==================== СДЕЛКИ ==================== */
     document.getElementById('dealForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const title = document.getElementById('dealTitleInput').value.trim();
       const amount = Number(document.getElementById('dealAmountInput').value);
-      const user = document.getElementById('dealUserInput').value.trim();
-      if (!title || !amount || !user) return;
-
-      const id = String(Date.now()).slice(-5);
+      const counterparty = document.getElementById('dealUserInput').value.trim();
+      if (!title || !amount || amount <= 0 || !counterparty) {
+        toast('Заполните все поля сделки');
+        return;
+      }
       state.deals.unshift({
-        id,
+        id: String(Math.floor(10000 + Math.random() * 90000)),
         title,
         amount,
-        counterparty: user.startsWith('@') ? user : `@${user}`,
+        counterparty: counterparty.startsWith('@') ? counterparty : '@' + counterparty,
         status: 'created',
         time: nowStr()
       });
       saveData();
-      renderAll();
+      renderDealsUI();
+      renderHomeUI();
       document.getElementById('dealForm').reset();
-      toast(`Сделка #${id} создана`);
+      toast('Сделка создана');
     });
 
-    /* ==================== МАРКЕТ ==================== */
     document.getElementById('marketNotifyBtn').addEventListener('click', () => {
-      state.marketSubscribed = true;
+      state.marketSubscribed = !state.marketSubscribed;
       saveData();
       renderMarketUI();
-      toast('Вы получите уведомление об открытии');
+      toast(state.marketSubscribed ? 'Уведомление о запуске маркета включено' : 'Уведомление отключено');
     });
 
-    /* ==================== ЧАТ (ПОДДЕРЖКА / PRIME AI) ==================== */
+    const chatTabSupport = document.getElementById('chatTabSupport');
+    const chatTabAi = document.getElementById('chatTabAi');
+    const supportBoxPane = document.getElementById('supportBoxPane');
+    const aiBoxPane = document.getElementById('aiBoxPane');
+
     function setChatMode(mode) {
-      const sBtn = document.getElementById('chatTabSupport');
-      const aBtn = document.getElementById('chatTabAi');
-      const sPane = document.getElementById('supportBoxPane');
-      const aPane = document.getElementById('aiBoxPane');
+      const isSupport = mode === 'support';
+      supportBoxPane.classList.toggle('hidden', !isSupport);
+      aiBoxPane.classList.toggle('hidden', isSupport);
 
-      if (mode === 'support') {
-        sBtn.className = 'py-2.5 rounded-2xl text-xs font-bold btn-white';
-        aBtn.className = 'py-2.5 rounded-2xl text-xs font-semibold text-[#9da3ae]';
-        sPane.classList.remove('hidden');
-        aPane.classList.add('hidden');
-      } else {
-        aBtn.className = 'py-2.5 rounded-2xl text-xs font-bold btn-white';
-        sBtn.className = 'py-2.5 rounded-2xl text-xs font-semibold text-[#9da3ae]';
-        aPane.classList.remove('hidden');
-        sPane.classList.add('hidden');
-      }
+      chatTabSupport.className = isSupport
+        ? 'py-2.5 rounded-2xl text-xs font-bold btn-white'
+        : 'py-2.5 rounded-2xl text-xs font-semibold text-[#9da3ae]';
+
+      chatTabAi.className = !isSupport
+        ? 'py-2.5 rounded-2xl text-xs font-bold btn-white'
+        : 'py-2.5 rounded-2xl text-xs font-semibold text-[#9da3ae]';
     }
 
-    document.getElementById('chatTabSupport').addEventListener('click', () => setChatMode('support'));
-    document.getElementById('chatTabAi').addEventListener('click', () => setChatMode('ai'));
+    chatTabSupport.addEventListener('click', () => setChatMode('support'));
+    chatTabAi.addEventListener('click', () => setChatMode('ai'));
 
-const SUPPORT_API_URL = 'https://marcus-hub-api.ibazuk24.workers.dev/api/support';
+    document.getElementById('supportForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('supportInput');
+      const text = input.value.trim();
+      if (!text) return;
 
-document.getElementById('supportForm')?.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const inp = document.getElementById('supportInput');
-  const text = (inp?.value || '').trim();
-  if (!text) return;
-
-  const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user || null;
-
-  state.supportMsgs.push({
-    from: 'user',
-    text: text,
-    time: nowStr()
-  });
-  inp.value = '';
-  saveData();
-  renderChat('supportMessagesList', state.supportMsgs);
-
-  try {
-    const res = await fetch(SUPPORT_API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: text,
-        user: tgUser,
-        app: 'Marcus Hub'
-      })
-    });
-
-    const data = await res.json().catch(() => ({}));
-
-    state.supportMsgs.push({
-      from: 'bot',
-      text: res.ok && data.ok !== false
-        ? 'Сообщение отправлено. Ответ придёт в ближайшее время.'
-        : 'Не удалось отправить сообщение. Попробуйте ещё раз.',
-      time: nowStr()
-    });
-  } catch (err) {
-    state.supportMsgs.push({
-      from: 'bot',
-      text: 'Ошибка сети при отправке. Проверьте соединение и попробуйте снова.',
-      time: nowStr()
-    });
-  }
-
-  saveData();
-  renderChat('supportMessagesList', state.supportMsgs);
-});
-      
-
-    function buildAiAnswer(text) {
-      const q = text.toLowerCase();
-      if (/привет|здаров|хай|ку|как дела/.test(q)) {
-        return 'Привет! Всё отлично, рад пообщаться. Чем помочь по Marcus Hub — обменом, CryptoBot, сделками или просто поболтаем?';
-      }
-      if (/курс|77|81|обмен/.test(q)) {
-        return 'Курс обмена в Marcus Hub:\n• От 1 до 10$ — по 77 ₽ за доллар.\n• Свыше 10$ — по 81 ₽ за доллар.\nВо вкладке «Обмен» можно сразу посчитать сумму в обе стороны.';
-      }
-      if (/cryptobot|криптобот|пополн|вывод/.test(q)) {
-        return 'В этой демо-версии пополнение и вывод имитируют работу CryptoBot: создаёте счёт, подтверждаете оплату, и баланс сразу обновляется вместе с историей операций.';
-      }
-      if (/гарант|сделк/.test(q)) {
-        return 'Во вкладке «Сделки» можно создать гарант-сделку, указать сумму и @username контрагента, а затем переводить её по этапам: Создана → Оплачена → Завершена.';
-      }
-      return `Понял твой вопрос про «${text.trim()}». Если нужно — подскажу по разделам обмена, сделок, CryptoBot или помогу с идеями для развития Marcus Hub.`;
-    }
-
-    function sendAi(text) {
-      const clean = text.trim();
-      if (!clean) return;
-      state.aiMsgs.push({ from: 'user', text: clean, time: nowStr() });
+      state.supportMsgs.push({ from: 'user', text, time: nowStr() });
+      input.value = '';
+      renderChat('supportMessagesList', state.supportMsgs);
       saveData();
+
+      try {
+        const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user || {};
+        await apiPost('/api/support', {
+          message: text,
+          user: {
+            id: tgUser.id,
+            username: tgUser.username || state.profile.username.replace(/^@/, ''),
+            first_name: tgUser.first_name || state.profile.name
+          }
+        });
+        state.supportMsgs.push({
+          from: 'bot',
+          text: 'Сообщение отправлено в Telegram. Ответим в ближайшее время.',
+          time: nowStr()
+        });
+      } catch (err) {
+        state.supportMsgs.push({
+          from: 'bot',
+          text: `Не удалось отправить в Telegram (${err.message}). Проверьте BOT_TOKEN и CHAT_ID в Worker.`,
+          time: nowStr()
+        });
+      }
+      saveData();
+      renderChat('supportMessagesList', state.supportMsgs);
+    });
+
+    async function sendAiPrompt(text) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+
+      state.aiMsgs.push({ from: 'user', text: clean, time: nowStr() });
+      renderChat('aiMessagesList', state.aiMsgs);
+      saveData();
+
+      const typingIndex = state.aiMsgs.length;
+      state.aiMsgs.push({ from: 'bot', text: 'Prime AI печатает...', time: nowStr() });
       renderChat('aiMessagesList', state.aiMsgs);
 
-      setTimeout(() => {
-        state.aiMsgs.push({ from: 'bot', text: buildAiAnswer(clean), time: nowStr() });
-        saveData();
-        renderChat('aiMessagesList', state.aiMsgs);
-      }, 400);
+      try {
+        const data = await apiPost('/api/ai', { message: clean });
+        state.aiMsgs[typingIndex] = {
+          from: 'bot',
+          text: data.reply || 'Ответ получен.',
+          time: nowStr()
+        };
+      } catch (err) {
+        state.aiMsgs[typingIndex] = {
+          from: 'bot',
+          text: `Ошибка Prime AI: ${err.message}`,
+          time: nowStr()
+        };
+      }
+      saveData();
+      renderChat('aiMessagesList', state.aiMsgs);
     }
 
-    document.getElementById('aiForm').addEventListener('submit', (e) => {
+    document.getElementById('aiForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const inp = document.getElementById('aiInput');
-      const val = inp.value;
-      inp.value = '';
-      sendAi(val);
+      const input = document.getElementById('aiInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      await sendAiPrompt(text);
     });
 
     document.querySelectorAll('[data-ai-q]').forEach(btn => {
-      btn.addEventListener('click', () => sendAi(btn.dataset.aiQ));
+      btn.addEventListener('click', () => sendAiPrompt(btn.dataset.aiQ));
     });
 
     document.getElementById('clearAiChatBtn').addEventListener('click', () => {
-      state.aiMsgs = [{ from: 'bot', text: 'Чат очищен. О чём поговорим?', time: nowStr() }];
+      state.aiMsgs = [
+        {
+          from: 'bot',
+          text: 'Чат Prime AI очищен. Задайте новый вопрос.',
+          time: nowStr()
+        }
+      ];
       saveData();
       renderChat('aiMessagesList', state.aiMsgs);
-      toast('Чат Prime AI очищен');
+      toast('Чат очищен');
     });
 
-    /* ==================== ПРОФИЛЬ И НАСТРОЙКИ ==================== */
     document.getElementById('openProfileBtn').addEventListener('click', () => openModal('profileModal'));
     document.getElementById('openSettingsIconBtn').addEventListener('click', () => openModal('profileModal'));
 
@@ -1569,98 +1577,107 @@ document.getElementById('supportForm')?.addEventListener('submit', async (e) => 
         document.getElementById('avatarUrlInput').value = '';
         saveData();
         renderProfileUI();
-        toast('Аватарка обновлена');
       });
     });
 
     document.getElementById('saveProfileBtn').addEventListener('click', () => {
       const name = document.getElementById('profNameInput').value.trim() || 'Marcus';
-      const userRaw = document.getElementById('profUserInput').value.trim() || '@marcus_hub';
-      const url = document.getElementById('avatarUrlInput').value.trim();
+      let user = document.getElementById('profUserInput').value.trim() || '@marcus_hub';
+      if (!user.startsWith('@')) user = '@' + user;
+      const urlVal = document.getElementById('avatarUrlInput').value.trim();
 
       state.profile.name = name;
-      state.profile.username = userRaw.startsWith('@') ? userRaw : `@${userRaw}`;
-      if (url) {
+      state.profile.username = user;
+      if (urlVal) {
         state.profile.avatarType = 'url';
-        state.profile.avatarValue = url;
+        state.profile.avatarValue = urlVal;
+      } else if (state.profile.avatarType === 'url') {
+        state.profile.avatarType = 'text';
+        state.profile.avatarValue = name.charAt(0).toUpperCase() || 'M';
       }
+
       saveData();
       renderProfileUI();
+      closeModal('profileModal');
       toast('Профиль сохранён');
     });
 
-    document.getElementById('resetDemoBtn').addEventListener('click', () => {
-      state = getDefaultData();
-      saveData();
-      renderAll();
-      closeModal('profileModal');
-      toast('Демо-данные сброшены');
-    });
-
-    /* ==================== НОВОГОДНИЙ СНЕГ ==================== */
     const snowCanvas = document.getElementById('snowCanvas');
     const snowCtx = snowCanvas.getContext('2d');
     let flakes = [];
     let snowRaf = null;
 
-    function resizeSnow() {
-      snowCanvas.width = window.innerWidth;
-      snowCanvas.height = window.innerHeight;
-      const count = Math.min(60, Math.max(24, Math.floor(window.innerWidth / 18)));
+    function initFlakes() {
+      const count = Math.min(65, Math.floor(window.innerWidth / 8));
       flakes = Array.from({ length: count }, () => ({
         x: Math.random() * snowCanvas.width,
         y: Math.random() * snowCanvas.height,
         r: 1.2 + Math.random() * 2.2,
-        vy: 0.55 + Math.random() * 1.15,
-        vx: -0.3 + Math.random() * 0.6
+        vy: 0.6 + Math.random() * 1.2,
+        vx: -0.35 + Math.random() * 0.7,
+        a: 0.25 + Math.random() * 0.55
       }));
     }
 
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      initFlakes();
+    }
+
     function drawSnow() {
-      if (!state.snow) return;
       snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      snowCtx.fillStyle = 'rgba(255, 255, 255, 0.7)';
       for (const f of flakes) {
-        snowCtx.beginPath();
-        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        snowCtx.fill();
         f.y += f.vy;
         f.x += f.vx;
-        if (f.y > snowCanvas.height + 6) {
-          f.y = -6;
+        if (f.y > snowCanvas.height) {
+          f.y = -5;
           f.x = Math.random() * snowCanvas.width;
         }
-        if (f.x < -6) f.x = snowCanvas.width + 6;
-        if (f.x > snowCanvas.width + 6) f.x = -6;
+        if (f.x < -5) f.x = snowCanvas.width + 5;
+        if (f.x > snowCanvas.width + 5) f.x = -5;
+
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(255, 255, 255, ${f.a})`;
+        snowCtx.fill();
       }
       snowRaf = requestAnimationFrame(drawSnow);
     }
 
     function applySnow() {
       if (state.snow) {
-        resizeSnow();
         snowCanvas.classList.add('active');
-        cancelAnimationFrame(snowRaf);
-        drawSnow();
+        resizeSnow();
+        if (!snowRaf) drawSnow();
       } else {
         snowCanvas.classList.remove('active');
-        cancelAnimationFrame(snowRaf);
-        snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        if (snowRaf) {
+          cancelAnimationFrame(snowRaf);
+          snowRaf = null;
+        }
       }
     }
-
-    document.getElementById('snowToggle').addEventListener('change', (e) => {
-      state.snow = e.target.checked;
-      saveData();
-      applySnow();
-      toast(state.snow ? 'Новогодний снег включён' : 'Новогодний снег выключен');
-    });
 
     window.addEventListener('resize', () => {
       if (state.snow) resizeSnow();
     });
 
-    calcFromUsd();
+    document.getElementById('snowToggle').addEventListener('change', (e) => {
+      state.snow = e.target.checked;
+      saveData();
+      applySnow();
+      toast(state.snow ? 'Снег включён' : 'Снег выключен');
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = getDefaultData();
+      saveData();
+      renderAll();
+      closeModal('profileModal');
+      toast('Демо-данные сброшены');
+    });
   </script>
 </body>
 </html>
